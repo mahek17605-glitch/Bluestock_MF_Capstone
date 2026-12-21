@@ -29,4 +29,3 @@ for i, query in enumerate(sql_script.split(";"), 1):
 con.close()
 
 print("\nALL QUERIES EXECUTED!")
--
