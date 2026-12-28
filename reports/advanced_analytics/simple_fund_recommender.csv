@@ -1,0 +1,4 @@
+amfi_code,scheme_name,return_3yr_pct,expense_ratio_pct,sharpe_ratio,alpha_annual_pct,max_drawdown_pct,return_score,sharpe_score,alpha_score,expense_score,drawdown_score,fund_score,fund_rank
+148567,Mirae Asset Large Cap Fund - Regular - Growth,14.81,1.46,1.4625040290030795,26.98375144191807,-11.265729075028275,60.0,100.0,85.0,45.0,82.5,75.0,5.0
+120843,Kotak Flexicap Fund - Regular - Growth,15.65,1.45,1.3194419817117224,27.33046503830605,-12.97396816518679,75.0,97.5,90.0,47.5,70.0,79.0,2.0
+148569,Mirae Asset Tax Saver Fund - Regular - Growth,13.58,1.6,1.2463441409620544,28.27036785246582,-16.39674294693263,45.0,95.0,92.5,11.25,50.0,62.4375,10.0
