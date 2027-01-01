@@ -116,13 +116,14 @@ print("STEP 3: CAGR CALCULATION")
 print("=" * 60)
 
 # Function to calculate CAGR
+
+# Function to calculate CAGR using 252 trading days
 def calculate_cagr(group, years):
 
-    group = group.sort_values("date")
+    group = group.sort_values("date").reset_index(drop=True)
 
     # Latest available NAV
     latest = group.iloc[-1]
-
     end_date = latest["date"]
     end_nav = latest["nav"]
 
@@ -131,7 +132,6 @@ def calculate_cagr(group, years):
 
     # Find nearest available NAV date
     differences = (group["date"] - target_date).abs()
-
     start_index = differences.idxmin()
     start = group.loc[start_index]
 
@@ -145,16 +145,20 @@ def calculate_cagr(group, years):
     if start_nav <= 0 or end_nav <= 0:
         return np.nan
 
-    # Actual time period in years
-    actual_years = (end_date - start_date).days / 365.25
+    # Calculate trading periods
+    trading_days = len(group.loc[start_index:]) - 1
 
-    if actual_years <= 0:
+    if trading_days <= 0:
         return np.nan
+
+    # Convert trading days into years (252 trading days per year)
+    actual_years = trading_days / 252
 
     # CAGR calculation
     cagr = ((end_nav / start_nav) ** (1 / actual_years) - 1) * 100
 
     return round(cagr, 2)
+
 
 
 # Calculate CAGR for each mutual fund
